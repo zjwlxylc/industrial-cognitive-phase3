@@ -1,0 +1,16 @@
+[project]
+name = "industrial-cognitive-phase3"
+version = "0.1.0"
+description = "Phase 3 industrial cognitive prototype and governance closeout package"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.32",
+  "pydantic>=2",
+  "pytest>=8",
+  "anthropic>=0.105",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,54 @@
+[
+  {
+    "feedback_id": "IFB-20260530101447-001",
+    "created_at": "2026-05-30T10:14:47",
+    "event_id": "EVT-20260529-LONG-SPINDLE-TIMESERIES-001",
+    "report_id": "RPT-20260529-LONG-SPINDLE-TIMESERIES-001",
+    "review_decision": "needs_follow_up",
+    "is_ai_assessment_correct": null,
+    "actual_cause": "polish 验证：补充现场原因",
+    "final_action": "polish 验证：下载报告后安排复核",
+    "should_add_to_case_base": false,
+    "engineer_notes": "round5 polish smoke test",
+    "human_confirmation": false
+  },
+  {
+    "event_id": "EVT-20260529-LONG-SPINDLE-TIMESERIES-001",
+    "report_id": "RPT-20260529-LONG-SPINDLE-TIMESERIES-001",
+    "review_status": "confirmed",
+    "is_ai_assessment_correct": null,
+    "actual_cause": "test cause",
+    "final_action": "test action",
+    "should_add_to_case_base": false,
+    "engineer_notes": "",
+    "human_confirmation": true,
+    "feedback_id": "MVP-FB-20260530133508-002",
+    "created_at": "2026-05-30T13:35:08"
+  },
+  {
+    "event_id": "EVT-20260529-LONG-SPINDLE-TIMESERIES-001",
+    "report_id": "RPT-20260529-LONG-SPINDLE-TIMESERIES-001",
+    "review_status": "needs_more_evidence",
+    "is_ai_assessment_correct": null,
+    "actual_cause": "MVP 浏览器验证：现场原因待复核",
+    "final_action": "MVP 浏览器验证：安排工程师复核",
+    "should_add_to_case_base": false,
+    "engineer_notes": "round6 MVP scaffold smoke test",
+    "human_confirmation": false,
+    "feedback_id": "MVP-FB-20260530133645-003",
+    "created_at": "2026-05-30T13:36:45"
+  },
+  {
+    "event_id": "EVT-20260529-LONG-SPINDLE-TIMESERIES-001",
+    "report_id": "RPT-20260529-LONG-SPINDLE-TIMESERIES-001",
+    "review_status": "viewed",
+    "is_ai_assessment_correct": true,
+    "actual_cause": "刀具磨损",
+    "final_action": "更换刀具",
+    "should_add_to_case_base": true,
+    "engineer_notes": "现场复核",
+    "human_confirmation": true,
+    "feedback_id": "MVP-FB-20260530195019-004",
+    "created_at": "2026-05-30T19:50:19"
+  }
+]

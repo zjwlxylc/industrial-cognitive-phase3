@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Industrial Cognitive MVP</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Industrial Cognitive MVP</h1>
+      <p id="runMeta">Reading frozen fixture...</p>
+    </div>
+    <div class="top-actions">
+      <button id="refreshButton" class="icon-button" title="Refresh"><i data-lucide="refresh-cw"></i></button>
+    </div>
+  </header>
+
+  <main class="review-shell">
+    <aside class="event-panel">
+      <div class="panel-head">
+        <h2>Anomaly Events</h2>
+        <span id="eventCount" class="count">0</span>
+      </div>
+      <label class="status-filter">Review state
+        <select id="statusFilter">
+          <option value="all">All</option>
+          <option value="unreviewed">Unreviewed</option>
+          <option value="viewed">Viewed</option>
+          <option value="needs_more_evidence">Needs evidence</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="rejected">Rejected</option>
+          <option value="archived">Archived</option>
+        </select>
+      </label>
+      <div id="eventList" class="event-list"></div>
+    </aside>
+
+    <section class="main-panel">
+      <div class="chart-toolbar">
+        <div>
+          <h2 id="selectedEventTitle">Long timeseries</h2>
+          <p id="selectedEventWindow">Select an event to inspect the anomaly window</p>
+        </div>
+        <div class="metric-toggles">
+          <button id="showAllButton" class="mini-button" type="button"><i data-lucide="scan-line"></i><span>Full range</span></button>
+          <button id="focusWindowButton" class="mini-button" type="button"><i data-lucide="scan-search"></i><span>Focus window</span></button>
+          <label><input type="checkbox" value="vibration_rms" checked>Vibration</label>
+          <label><input type="checkbox" value="temperature" checked>Temperature</label>
+          <label><input type="checkbox" value="current" checked>Current</label>
+          <label><input type="checkbox" value="spindle_load" checked>Load</label>
+        </div>
+      </div>
+      <div id="timeseriesChart" class="chart"></div>
+      <div id="featureStrip" class="feature-strip"></div>
+    </section>
+
+    <section class="detail-panel">
+      <nav class="tabs" aria-label="Review details">
+        <button class="tab active" data-tab="report"><i data-lucide="file-text"></i><span>Report</span></button>
+        <button class="tab" data-tab="evidence"><i data-lucide="link"></i><span>Evidence</span></button>
+        <button class="tab" data-tab="agents"><i data-lucide="workflow"></i><span>Agent</span></button>
+        <button class="tab" data-tab="candidate"><i data-lucide="file-plus-2"></i><span>Candidate</span></button>
+        <button class="tab" data-tab="feedback"><i data-lucide="clipboard-check"></i><span>Feedback</span></button>
+        <button class="tab" data-tab="cases"><i data-lucide="book-open"></i><span>Cases</span></button>
+        <button class="tab" data-tab="timeline"><i data-lucide="history"></i><span>Timeline</span></button>
+      </nav>
+
+      <section id="reviewActions" class="review-actions"></section>
+      <div id="reportTab" class="tab-body active"></div>
+      <div id="evidenceTab" class="tab-body"></div>
+      <div id="agentsTab" class="tab-body"></div>
+      <div id="candidateTab" class="tab-body"></div>
+      <div id="feedbackTab" class="tab-body">
+        <form id="feedbackForm" class="feedback-form">
+          <label>Feedback classification
+            <select name="review_status">
+              <option value="viewed">Viewed</option>
+              <option value="needs_more_evidence" selected>Needs evidence</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </label>
+          <label>AI assessment correct?
+            <select name="is_ai_assessment_correct">
+              <option value="">Pending</option>
+              <option value="true">Correct</option>
+              <option value="false">Incorrect</option>
+            </select>
+          </label>
+          <label>Actual cause
+            <input name="actual_cause" placeholder="Example: tool wear, lubrication issue, sensor loosened">
+          </label>
+          <label>Final action
+            <input name="final_action" placeholder="Example: inspect holder and replace tool T-08">
+          </label>
+          <label class="check-row">
+            <input name="human_confirmation" type="checkbox">
+            <span>Production-impacting action was manually confirmed by an engineer</span>
+          </label>
+          <label class="check-row">
+            <input name="should_add_to_case_base" type="checkbox">
+            <span>Candidate for future case-base learning</span>
+          </label>
+          <label>Engineer notes
+            <textarea name="engineer_notes" rows="4" placeholder="Record field inspection, missing evidence, or retained concerns"></textarea>
+          </label>
+          <button class="primary-button" type="submit"><i data-lucide="save"></i><span>Save feedback</span></button>
+          <p id="feedbackStatus" class="status-line"></p>
+        </form>
+        <section class="feedback-history">
+          <h3>Feedback History</h3>
+          <div id="feedbackHistory"></div>
+        </section>
+      </div>
+      <div id="casesTab" class="tab-body"></div>
+      <div id="timelineTab" class="tab-body"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

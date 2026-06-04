@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "model": "deepseek-v4-pro[1m]",
+  "base_url": "https://api.deepseek.com/anthropic",
+  "provider": "deepseek_anthropic",
+  "calls_attempted": 12,
+  "calls_succeeded": 12,
+  "fallback_count": 0,
+  "errors": []
+}

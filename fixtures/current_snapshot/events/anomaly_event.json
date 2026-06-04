@@ -1,0 +1,29 @@
+{
+  "event_id": "EVT-20260529-LONG-SPINDLE-TIMESERIES-001",
+  "machine_id": "CNC-01",
+  "component_id": "SPINDLE-01",
+  "event_type": "spindle_vibration_anomaly",
+  "state": "DEGRADED",
+  "time_range": {
+    "start": "2026-05-29T08:30:00",
+    "end": "2026-05-29T08:45:00"
+  },
+  "severity": "high",
+  "confidence": 0.86,
+  "detected_by": [
+    "threshold_rule:vibration_rms",
+    "robust_stat_rule:vibration_rms"
+  ],
+  "features": [
+    {
+      "feature_id": "FEAT-LONG-SPINDLE-TIMESERIES-001",
+      "name": "vibration_rms_increase",
+      "value": 86.667,
+      "unit": "percent",
+      "description": "窗口内主轴振动 RMS 相比基线升高 86.7%，窗口均值 3.92 mm/s。"
+    }
+  ],
+  "raw_data_refs": [
+    "timeseries:long_spindle_timeseries.csv:CNC-01:2026-05-29T08:30:00/2026-05-29T08:45:00"
+  ]
+}

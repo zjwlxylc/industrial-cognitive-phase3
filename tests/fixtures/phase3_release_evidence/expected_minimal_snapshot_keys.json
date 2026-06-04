@@ -1,0 +1,14 @@
+[
+  "phase_scope",
+  "generated_at",
+  "git_head",
+  "git_status",
+  "governance_gate",
+  "drift_scan",
+  "fixture_feedback_hash",
+  "default_tests_call_real_provider",
+  "sensitive_scan_command",
+  "verification_commands",
+  "rollback_target",
+  "safety_boundary_summary"
+]

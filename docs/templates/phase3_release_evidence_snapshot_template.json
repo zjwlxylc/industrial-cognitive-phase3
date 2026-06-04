@@ -1,0 +1,48 @@
+{
+  "phase_scope": "Phase 3.5 release evidence snapshot automation",
+  "generated_at": "2026-06-02T00:00:00Z",
+  "git_head": "<current git commit sha>",
+  "git_status": {
+    "status_clean": true,
+    "short": []
+  },
+  "governance_gate": {
+    "passed": true,
+    "missing_documents": [],
+    "boundary_failures": [],
+    "approval_record": null
+  },
+  "drift_scan": {
+    "passed": true,
+    "failures": [],
+    "scanned_documents": [
+      "docs/example.md"
+    ]
+  },
+  "fixture_feedback_hash": {
+    "path": "fixtures/current_snapshot/feedback/interactive_feedback_records.json",
+    "sha256": "<SHA256>"
+  },
+  "default_tests_call_real_provider": false,
+  "sensitive_scan_command": "rg -n \"sk-[A-Za-z0-9_-]{20,}|Bearer\\s+[A-Za-z0-9._-]{10,}|Authorization\\s*:\" .",
+  "verification_commands": [
+    "python -m pytest -q",
+    "node --check backend\\app\\static\\app.js",
+    "Get-FileHash -Algorithm SHA256 fixtures\\current_snapshot\\feedback\\interactive_feedback_records.json",
+    "rg -n \"sk-[A-Za-z0-9_-]{20,}|Bearer\\s+[A-Za-z0-9._-]{10,}|Authorization\\s*:\" .",
+    "python scripts/phase3_governance_gate_check.py",
+    "python scripts/phase3_governance_gate_check.py --scan-docs docs --format json",
+    "python scripts/phase3_release_evidence_snapshot.py"
+  ],
+  "rollback_target": "v0.2.0-phase2-complete",
+  "safety_boundary_summary": [
+    "No real CNC/PLC/SCADA integration.",
+    "No automatic shutdown.",
+    "No automatic machining-parameter changes.",
+    "No OPC-UA/MQTT.",
+    "No MES/ERP/CMMS.",
+    "No LangGraph.",
+    "Default tests must not call a real provider.",
+    "Snapshot is evidence only, not an approval record or production safety system."
+  ]
+}

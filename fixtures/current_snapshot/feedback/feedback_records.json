@@ -1,0 +1,13 @@
+[
+  {
+    "feedback_id": "FB-20260529-001",
+    "report_id": "RPT-20260529-LONG-SPINDLE-TIMESERIES-001",
+    "event_id": "EVT-20260529-LONG-SPINDLE-TIMESERIES-001",
+    "is_ai_assessment_correct": true,
+    "actual_cause": "现场复核倾向于刀具磨损与粗加工负载变化共同导致异常。",
+    "final_action": "工程师确认后检查刀具和刀柄装夹，保留异常窗口数据用于复盘。",
+    "should_add_to_case_base": true,
+    "engineer_notes": "该反馈为 PoC 样例，用于验证反馈记录保存链路，不代表真实设备结论。",
+    "created_at": "2026-05-29T22:50:00"
+  }
+]

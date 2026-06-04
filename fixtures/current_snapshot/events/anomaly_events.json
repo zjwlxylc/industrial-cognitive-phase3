@@ -1,0 +1,89 @@
+[
+  {
+    "event_id": "EVT-20260529-LONG-SPINDLE-TIMESERIES-001",
+    "machine_id": "CNC-01",
+    "component_id": "SPINDLE-01",
+    "event_type": "spindle_vibration_anomaly",
+    "state": "DEGRADED",
+    "time_range": {
+      "start": "2026-05-29T08:30:00",
+      "end": "2026-05-29T08:45:00"
+    },
+    "severity": "high",
+    "confidence": 0.86,
+    "detected_by": [
+      "threshold_rule:vibration_rms",
+      "robust_stat_rule:vibration_rms"
+    ],
+    "features": [
+      {
+        "feature_id": "FEAT-LONG-SPINDLE-TIMESERIES-001",
+        "name": "vibration_rms_increase",
+        "value": 86.667,
+        "unit": "percent",
+        "description": "窗口内主轴振动 RMS 相比基线升高 86.7%，窗口均值 3.92 mm/s。"
+      }
+    ],
+    "raw_data_refs": [
+      "timeseries:long_spindle_timeseries.csv:CNC-01:2026-05-29T08:30:00/2026-05-29T08:45:00"
+    ]
+  },
+  {
+    "event_id": "EVT-20260529-LONG-SPINDLE-TIMESERIES-002",
+    "machine_id": "CNC-01",
+    "component_id": "SPINDLE-01",
+    "event_type": "spindle_temperature_trend_anomaly",
+    "state": "DEGRADED",
+    "time_range": {
+      "start": "2026-05-29T09:20:00",
+      "end": "2026-05-29T09:35:00"
+    },
+    "severity": "high",
+    "confidence": 0.84,
+    "detected_by": [
+      "trend_rule:temperature",
+      "robust_stat_rule:temperature"
+    ],
+    "features": [
+      {
+        "feature_id": "FEAT-LONG-SPINDLE-TIMESERIES-002",
+        "name": "temperature_slope",
+        "value": 0.338,
+        "unit": "C/min",
+        "description": "窗口内主轴温度持续上升，估计斜率 0.34 C/min。"
+      }
+    ],
+    "raw_data_refs": [
+      "timeseries:long_spindle_timeseries.csv:CNC-01:2026-05-29T09:20:00/2026-05-29T09:35:00"
+    ]
+  },
+  {
+    "event_id": "EVT-20260529-LONG-SPINDLE-TIMESERIES-003",
+    "machine_id": "CNC-01",
+    "component_id": "SPINDLE-01",
+    "event_type": "spindle_current_load_fluctuation",
+    "state": "DEGRADED",
+    "time_range": {
+      "start": "2026-05-29T10:00:00",
+      "end": "2026-05-29T10:25:00"
+    },
+    "severity": "high",
+    "confidence": 0.83,
+    "detected_by": [
+      "volatility_rule:current_load",
+      "robust_stat_rule:current_load"
+    ],
+    "features": [
+      {
+        "feature_id": "FEAT-LONG-SPINDLE-TIMESERIES-003",
+        "name": "current_load_fluctuation",
+        "value": 29.0,
+        "unit": "std_or_ptp",
+        "description": "窗口内电流标准差 3.52 A，负载峰峰值 29.00%，存在波动迹象。"
+      }
+    ],
+    "raw_data_refs": [
+      "timeseries:long_spindle_timeseries.csv:CNC-01:2026-05-29T10:00:00/2026-05-29T10:25:00"
+    ]
+  }
+]
